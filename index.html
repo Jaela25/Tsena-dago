@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tsena Dago</title>
+    <meta charset="utf-8">
+    <style>
+        body { font-family: Arial; background: #f0f0f0; margin: 0; padding: 0; }
+        .header { background: #0088cc; color: white; padding: 20px; text-align: center; }
+        .annonce { background: white; margin: 10px; padding: 15px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .btn { background: #0088cc; color: white; padding: 12px 20px; border: none; border-radius: 5px; width: 100%; font-size: 16px; margin: 10px 0; }
+        .form-input { width: 100%; padding: 10px; margin: 5px 0; border: 1px solid #ddd; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🏪 Tsena Dago</h1>
+        <p>Miantsena eto Madagasikara!</p>
+        <small>✅ Azo itokiana - 🔒 Secure</small>
+    </div>
+
+    <div style="padding: 15px;">
+        <button class="btn" onclick="showForm()">➕ Hampiditra dokam-barotra</button>
+        
+        <div id="annonces">
+            <!-- Les annonces apparaîtront ici -->
+        </div>
+    </div>
+
+    <script>
+        // Fonction pour afficher le formulaire
+        function showForm() {
+            const form = `
+                <div class="annonce">
+                    <h3>Hampiditra dokam-barotra vaovao</h3>
+                    <input type="text" class="form-input" id="titre" placeholder="Lohateny (Ohatra: iPhone X)">
+                    <textarea class="form-input" id="description" placeholder="Famariparitana" rows="3"></textarea>
+                    <input type="number" class="form-input" id="prix" placeholder="Vidiny (Ariary)">
+                    <input type="tel" class="form-input" id="tel" placeholder="Nomerao finday (034...)">
+                    <button class="btn" onclick="publierAnnonce()">🔄 Hamerina</button>
+                </div>
+            `;
+            document.getElementById('annonces').innerHTML = form + document.getElementById('annonces').innerHTML;
+        }
+
+        // Fonction pour publier une annonce
+        function publierAnnonce() {
+            const titre = document.getElementById('titre').value;
+            const description = document.getElementById('description').value;
+            const prix = document.getElementById('prix').value;
+            const tel = document.getElementById('tel').value;
+            
+            if(titre && description && prix && tel) {
+                // Créer l'annonce
+                const annonceHTML = `
+                    <div class="annonce">
+                        <h3>${titre}</h3>
+                        <p>${description}</p>
+                        <p><strong>💵 ${prix} Ar</strong></p>
+                        <button class="btn" onclick="appeler('${tel}')">📞 Antsoy: ${tel}</button>
+                    </div>
+                `;
+                
+                // Ajouter l'annonce
+                document.getElementById('annonces').innerHTML = annonceHTML + document.getElementById('annonces').innerHTML;
+                
+                alert('✅ Voaray ny dokambarotrao!');
+                
+                // Vider le formulaire
+                document.getElementById('titre').value = '';
+                document.getElementById('description').value = '';
+                document.getElementById('prix').value = '';
+                document.getElementById('tel').value = '';
+            } else {
+                alert('❌ Mba fenoy ny banga rehetra!');
+            }
+        }
+
+        // Fonction pour appeler
+        function appeler(numero) {
+            if(confirm(`Hiantso an'io nomerao ${numero} io ve ianao?`)) {
+                window.location.href = 'tel:' + numero;
+            }
+        }
+
+        // Message de bienvenue au chargement
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('annonces').innerHTML = `
+                <div class="annonce">
+                    <p>👋 Tonga soa eto @ Tsena Dago!</p>
+                    <p>Klickeo ny bokotra "Hampiditra dokam-barotra" hanombohana.</p>
+                </div>
+            `;
+        });
+    </script>
+</body>
+</html>
